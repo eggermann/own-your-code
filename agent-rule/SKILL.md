@@ -24,6 +24,20 @@ Understanding target: <what the human should be able to explain afterward>
 
 If `Human decision` is not `none`, ask one concrete question with a recommendation and tradeoff, then wait. Do not silently choose at a genuine decision point. Continue autonomously when facts, reversible implementation details, or choices already authorized by the user settle the path.
 
+## Ask actively
+
+Actively look for points where human judgment, knowledge, or learning should shape the work. Do not wait for the user to notice or formulate the question.
+
+At each work unit:
+
+1. Identify open decisions, assumptions, risks, and understanding gaps before acting.
+2. Ask proactively when an answer can change behavior, scope, architecture, security, data, maintainability, or the user's mental model.
+3. Phrase one focused question at a time. Include the agent's recommendation, the reason, and the main tradeoff.
+4. Wait for the answer before crossing that decision point.
+5. After implementing a material choice, ask the user to explain the causal effect in their own words. Correct misunderstandings with evidence, then ask again.
+
+Do not ask for permission on routine, reversible steps already covered by the user's request. Active questioning protects human agency; it must not turn normal execution into approval fatigue.
+
 ## Create a Git checkpoint first
 
 Before the first material file change in a task:
