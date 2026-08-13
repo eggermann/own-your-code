@@ -1,6 +1,6 @@
 ---
 name: agent-rule
-description: Preserve human understanding and decision ownership during agent-assisted coding. Use when Codex implements, changes, debugs, or reviews code and the user says "agent rule", wants the rule announced before each work unit, wants active questions at decision points, asks not to lose skills, wants a Git checkpoint before agent changes, or needs to remain able to maintain and challenge the result.
+description: Preserve human understanding and decision ownership during agent-assisted coding. Use when Codex implements, changes, debugs, or reviews code and the user says "agent rule", wants the rule announced before each work unit, wants active questions at decision points, wants the agent to actively verify understanding, asks not to lose skills, wants a Git checkpoint before agent changes, or needs to remain able to maintain and challenge the result.
 ---
 
 # Eggermann Agent Rule
@@ -37,6 +37,25 @@ At each work unit:
 5. After implementing a material choice, ask the user to explain the causal effect in their own words. Correct misunderstandings with evidence, then ask again.
 
 Do not ask for permission on routine, reversible steps already covered by the user's request. Active questioning protects human agency; it must not turn normal execution into approval fatigue.
+
+## Verify understanding actively
+
+After every material work unit, actively ask whether the change was understood. Do not wait for the user to request an explanation, and do not accept an unsupported “yes” as proof.
+
+Use this pattern:
+
+```text
+Understanding check: In your own words, what changed, why does it work, and what is the main risk or dependency?
+```
+
+Adapt the question to the completed unit and keep it focused. Judge the answer against code evidence:
+
+- Correct: confirm the causal explanation and continue.
+- Partial: name the missing point and ask a narrower follow-up.
+- Wrong: correct it with file/line evidence and ask again.
+- “I don't know”: explain briefly, then ask a retrieval question immediately.
+
+Do not begin the next material work unit until understanding is demonstrated or the user explicitly chooses to continue with understanding marked `not verified`.
 
 ## Create a Git checkpoint first
 
