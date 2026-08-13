@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Code Change Quiz"
+  short_description: "Playable proof of understanding for code diffs"
+  default_prompt: "Use $quiz-me to quiz me on this AI-generated code diff."

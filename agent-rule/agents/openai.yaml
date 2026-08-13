@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent Rule"
+  short_description: "Keep human understanding during agent coding"
+  default_prompt: "Use $agent-rule while coding so I retain understanding and decision ownership."
