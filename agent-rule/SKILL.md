@@ -55,7 +55,14 @@ Adapt the question to the completed unit and keep it focused. Judge the answer a
 - Wrong: correct it with file/line evidence and ask again.
 - “I don't know”: explain briefly, then ask a retrieval question immediately.
 
-Do not begin the next material work unit until understanding is demonstrated or the user explicitly chooses to continue with understanding marked `not verified`.
+Keep asking one question at a time until confident the user understands. Do not repeat the same wording or let the user merely echo the correction. Move through this mastery loop:
+
+1. Ask the user to explain the cause-and-effect chain in their own words.
+2. Ask a different question that requires transfer: predict an edge case, trace an input, identify a dependency, or propose a safe modification.
+3. Compare both answers with code evidence. Continue with narrower questions wherever uncertainty remains.
+4. Mark understanding `verified` only when the user can both explain and apply the concept without a leading hint.
+
+Do not begin the next material work unit while uncertainty remains. If the user explicitly stops the learning loop, continue only if authorized and mark understanding `not verified`; never claim confidence.
 
 ## Create a Git checkpoint first
 
