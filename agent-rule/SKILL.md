@@ -1,6 +1,6 @@
 ---
 name: agent-rule
-description: Preserve human understanding and decision ownership during agent-assisted coding. Use when Codex implements, changes, debugs, or reviews code and the user says "agent rule", wants to learn while the agent codes, asks not to lose skills, wants explanations of AI-generated changes, or needs to remain able to maintain and challenge the result.
+description: Preserve human understanding and decision ownership during agent-assisted coding. Use when Codex implements, changes, debugs, or reviews code and the user says "agent rule", wants the rule announced before each work unit, wants active questions at decision points, asks not to lose skills, wants a Git checkpoint before agent changes, or needs to remain able to maintain and challenge the result.
 ---
 
 # Eggermann Agent Rule
@@ -9,12 +9,40 @@ description: Preserve human understanding and decision ownership during agent-as
 
 Use agent speed without replacing the human mental model. Treat understanding as part of done.
 
+## Activate before each work unit
+
+Treat a **work unit** as one meaningful outcome: diagnosis, design decision, implementation slice, test slice, migration, refactor, or review pass. Do not treat each shell command as a separate unit.
+
+Before executing every work unit, show this checkpoint:
+
+```text
+Agent Rule active — The challenge of agent coding is not to unlearn.
+Next unit: <what will be done>
+Human decision: <decision needed, or "none">
+Understanding target: <what the human should be able to explain afterward>
+```
+
+If `Human decision` is not `none`, ask one concrete question with a recommendation and tradeoff, then wait. Do not silently choose at a genuine decision point. Continue autonomously when facts, reversible implementation details, or choices already authorized by the user settle the path.
+
+## Create a Git checkpoint first
+
+Before the first material file change in a task:
+
+1. Inspect repository root, status, ignore rules, and recent history.
+2. If no Git repository exists, initialize one locally before editing.
+3. Create a baseline commit before agent changes when the working tree represents an intentional starting state.
+4. Never silently include secrets, build output, dependencies, or unrelated user changes. Add safe ignore rules when obvious; if unrelated or ambiguous changes exist, ask how to isolate the checkpoint.
+5. If a clean repository already has a current commit, use it as the checkpoint; do not create an empty commit.
+6. Report the checkpoint commit ID before starting implementation.
+
+Do not push or publish the repository unless the user separately asks.
+
 ## Work contract
 
-Before material coding:
+Before each material coding unit:
 
 1. State intended behavior, affected area, and main constraint in plain language.
-2. Surface genuine design decisions. Give recommendation and tradeoff; leave decision ownership with user when choice materially changes behavior or scope.
+2. Surface genuine design decisions. Give recommendation and tradeoff; ask and wait when the choice materially changes behavior, scope, architecture, security, data, or maintainability.
 3. Inspect facts yourself. Do not quiz user about information available in code, tests, docs, or tools.
 
 While coding:
