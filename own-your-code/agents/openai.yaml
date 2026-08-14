@@ -1,0 +1,4 @@
+interface:
+  display_name: "Own Your Code"
+  short_description: "Checkpoint code and preserve human understanding"
+  default_prompt: "Use $own-your-code: create a Git checkpoint, announce each work unit, and ask me at real decision points."

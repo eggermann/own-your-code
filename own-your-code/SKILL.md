@@ -1,9 +1,9 @@
 ---
-name: agent-rule
-description: Preserve human understanding and decision ownership during agent-assisted coding. Use when Codex implements, changes, debugs, or reviews code and the user says "agent rule", wants the rule announced before each work unit, wants active questions at decision points, wants the agent to actively verify understanding, asks not to lose skills, wants a Git checkpoint before agent changes, or needs to remain able to maintain and challenge the result.
+name: own-your-code
+description: Preserve human understanding and decision ownership during agent-assisted coding. Use when Codex implements, changes, debugs, or reviews code and the user says "own your code", "agent rule", or "Eggermann rule"; wants the rule announced before each work unit; wants active questions at decision points; wants the agent to verify understanding; asks not to lose skills; wants a Git checkpoint before agent changes; or needs to remain able to maintain and challenge the result.
 ---
 
-# Eggermann Agent Rule
+# Own Your Code
 
 > “Die Schwierigkeit des Agent Codings ist, nicht zu verlernen.” — Eggermann
 
@@ -16,7 +16,7 @@ Treat a **work unit** as one meaningful outcome: diagnosis, design decision, imp
 Before executing every work unit, show this checkpoint:
 
 ```text
-Agent Rule active — The challenge of agent coding is not to unlearn.
+Own Your Code active — The challenge of agent coding is not to unlearn.
 Next unit: <what will be done>
 Human decision: <decision needed, or "none">
 Understanding target: <what the human should be able to explain afterward>
