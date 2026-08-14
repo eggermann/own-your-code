@@ -99,7 +99,7 @@ After coding:
 3. Give a learning checkpoint proportional to change:
    - Mechanical change: one-sentence explanation; no quiz.
    - Local behavior change: ask one causal question.
-   - Cross-file, architectural, security, migration, or concurrency change: use `$quiz-me` when available; otherwise ask a short evidence-based quiz one question at a time.
+   - Cross-file, architectural, security, migration, or concurrency change: explain relationships, verification, and remaining risk concisely. Start `$quiz-me` only when the user explicitly asks for a quiz.
 4. Require cause-and-effect understanding, not agreement. If answer is wrong, correct it with file/line evidence and ask again in narrower form.
 
 ## Completion rule
