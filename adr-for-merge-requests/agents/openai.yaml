@@ -1,0 +1,3 @@
+interface:
+  display_name: "ADR for Merge Requests"
+  short_description: "Document decisions for MR review"
