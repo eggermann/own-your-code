@@ -1,6 +1,6 @@
 ---
 name: adr-for-merge-requests
-description: Create or review Markdown ADRs in docs/ using project filenames and imperative titles and decisions. Use for architecture decision records, missing ADRs in merge requests, and checks against implementation or MR rationale.
+description: Create or review Markdown ADRs in docs/ with declarative titles and imperative filenames. Use for architecture decision records, missing ADRs in merge requests, and checks against implementation or MR rationale.
 ---
 
 # Architecture decisions and merge requests
@@ -25,24 +25,33 @@ language and the project's ADR and MR conventions. Base this workflow on the
 
 For an ADR request, including an ADR for an MR, create or update a Markdown file in the relevant checkout.
 Use `docs/` by default. Follow an established ADR directory or an explicit user destination. Respect requests
-limited to review, a chat draft or an inline summary. Check for existing records such as `docs/*_DECISION.md`
-before adding a file.
+limited to review, a chat draft or an inline summary. Check for existing records under both
+current and legacy filenames before adding a file.
 
-Follow the project's naming convention, including ticket numbers. In the SCALE GS frontend, use
-`docs/GS_<number>_<TOPIC>_DECISION.md` with a concise uppercase English topic and underscores,
-e.g. `docs/GS_651_SILVUS_PROFILE_UNITS_DECISION.md`. Where no convention exists, use a lowercase
-imperative filename such as `docs/format-measurements.md`.
+Give the ADR a declarative title and a filename that identifies the same decision. Both should tell a reviewer
+what the system does and which choice distinguishes this approach from other ways to meet the requirement.
 
-Write the title and decision in the imperative. For SCALE GS, use a short German title describing the ticket's
-main outcome, then status, date, ticket, and the sections Kontext, Entscheidung and Konsequenzen.
-Keep context and consequences factual. Explain supporting implementation choices under the main decision.
-Check the file, its relative links and the diff before reporting its path.
+- Write the H1 as a short declarative sentence in the present tense. Use a subject and a verb, even when the
+  ticket or older ADRs use commands. For SCALE GS, write the title in German.
+- Use lowercase-kebab-case for ADR filenames. Start the decision phrase after any ticket prefix with an
+  imperative verb. State the action, its object and the distinguishing choice.
+- In the SCALE GS frontend, use `docs/gs-<number>-<imperative-phrase>-decision.md` with an English phrase.
+  Keep normal German capitalization in the H1 and the original ticket key in the document. When renaming an ADR,
+  update relative links that point to the old filename.
+- For example, pair `Die GS exportiert ausgewählte öffentliche Plattformschlüssel als Einzeldateien` with
+  `docs/gs-424-export-onboard-public-keys-as-individual-files-decision.md`. The verb `export` gives the action,
+  and `as-individual-files` specifies the decision.
+
+For SCALE GS, follow the title with status, date, ticket, and the sections Kontext, Entscheidung and Konsequenzen.
+In the document body, use the imperative only in the Entscheidung section. Keep context and consequences factual.
+Explain supporting implementation choices under the main decision. Before reporting the path, check that the title
+and filename convey the same outcome, then verify the relative links and diff.
 
 ## Draft the record
 
 Follow the project's template. If none exists, use a compact Nygard-style record:
 
-- **Title** names the decision.
+- **Title** states the chosen outcome in a declarative sentence.
 - **Status and date** reflect the evidence. Use proposed when acceptance is unconfirmed.
 - **Context** describes the problem, requirement and decisive constraints.
 - **Decision** states the selected approach and why.
