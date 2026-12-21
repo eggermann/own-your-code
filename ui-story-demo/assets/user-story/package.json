@@ -1,0 +1,10 @@
+{
+  "name": "user-story",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "preview": "python3 -m http.server 5199 --bind 127.0.0.1"
+  }
+}

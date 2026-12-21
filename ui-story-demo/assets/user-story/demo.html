@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Story playground · user-story</title><link rel="stylesheet" href="styles.css"><script type="module" src="demo.js"></script></head>
+<body>
+  <header class="topbar"><a class="brand" href="player.html"><span class="brand-icon" aria-hidden="true">▷</span> user-story</a><span class="local-badge">Sample playground</span></header>
+  <main class="demo">
+    <p class="eyebrow">A SMALL, REAL UI TO TRY</p><h1>Make room for<br>one good idea.</h1><p class="purpose">A tiny task board for your first story. Data stays in this browser. Use the story player in the other tab to guide your walkthrough.</p>
+    <section class="step-card" aria-label="Task board"><h2>Today’s small wins</h2><label class="field-label" for="task">New task</label><form id="task-form" class="demo-form" novalidate><input id="task" type="text" maxlength="120" autocomplete="off" placeholder="What will you try?" aria-describedby="task-error"><button class="button primary" type="submit">Add task</button></form><p id="task-error" class="error" role="alert" hidden></p>
+      <nav class="filter" aria-label="Task filters"><a href="#all">All</a><a href="#open">Open</a><a href="#done">Done</a></nav>
+      <p id="task-summary" class="small muted" role="status"></p><ul id="tasks"></ul><p id="empty" class="muted">No tasks yet. Start with one small idea.</p>
+    </section>
+    <p id="demo-message" class="small" role="status"></p><button id="reset-demo" class="button">Reset sample board</button><p class="small muted">Reset affects this sample board only. This is local demo data; no backend connection.</p>
+  </main>
+</body></html>

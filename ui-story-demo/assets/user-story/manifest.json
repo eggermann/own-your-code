@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "user-story",
+  "version": "0.1.0",
+  "description": "Play ui-story-demo Markdown journeys with guided steps and an honest local evidence log.",
+  "permissions": ["storage"],
+  "action": { "default_title": "Open user-story" },
+  "background": { "service_worker": "background.js" },
+  "options_page": "player.html",
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; connect-src 'self'" }
+}

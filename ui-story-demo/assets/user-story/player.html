@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>user-story · Guided journeys</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="player.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#step-title">Skip to current step</a>
+  <header class="topbar">
+    <a class="brand" href="player.html" aria-label="user-story home"><span class="brand-icon" aria-hidden="true">▷</span> user-story<span class="version">/ 0.1</span></a>
+    <span class="local-badge"><span aria-hidden="true">●</span> Local workspace</span>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar" aria-label="Story controls">
+      <p class="eyebrow">YOUR JOURNEY</p>
+      <h2>One step.<br>Real evidence.</h2>
+      <p class="muted">Turn a Markdown story into a guided browser walkthrough.</p>
+      <button id="sample" class="button full">Load sample story</button>
+      <p class="small muted">Loading a story starts a new run. Export current log first.</p>
+      <details id="import-panel" class="import-panel">
+        <summary>Import your story <span aria-hidden="true">＋</span></summary>
+        <p class="small muted">Skill-format .md, up to 500 KB.</p>
+        <label class="field-label" for="file">Choose Markdown file</label>
+        <input id="file" type="file" accept=".md,.markdown,text/markdown,text/plain">
+        <label class="field-label" for="markdown">Or paste Markdown</label>
+        <textarea id="markdown" rows="7" placeholder="# Feature UI Story&#10;&#10;## Purpose&#10;…" spellcheck="false"></textarea>
+        <button id="import" class="button full">Load pasted story</button>
+      </details>
+      <p id="error" class="error" role="alert" hidden></p>
+      <nav aria-label="Journey steps"><ol id="steps" class="steps"></ol></nav>
+      <div class="sidebar-foot"><span class="eyebrow">GUIDED MODE</span><p>You act. You observe.<br>The story keeps your place.</p></div>
+    </aside>
+    <main id="main" aria-busy="true">
+      <div class="intro-row"><span class="eyebrow">MARKDOWN → WALKTHROUGH</span><a class="text-link" href="demo.html" target="_blank" rel="noopener">Open sample playground ↗</a></div>
+      <h1 id="title">Loading your story…</h1>
+      <p id="purpose" class="purpose"></p>
+      <div class="progress-row"><span id="progress-text">Preparing journey</span><span id="save-state" role="status">Loading…</span></div>
+      <progress id="progress" max="1" value="0" aria-label="Manually verified steps"></progress>
+      <section id="player" hidden>
+        <article class="step-card" aria-labelledby="step-title">
+          <div class="card-head"><span id="step-counter" class="eyebrow"></span><span id="step-status" class="status-badge">Pending</span></div>
+          <h2 id="step-title" tabindex="-1"></h2>
+          <div class="instruction"><span class="instruction-number" aria-hidden="true">01</span><div><h3>Intent</h3><p id="intent"></p></div></div>
+          <div class="instruction"><span class="instruction-number" aria-hidden="true">02</span><div><h3>Action</h3><p id="action"></p></div></div>
+          <div class="instruction verify"><span class="instruction-number" aria-hidden="true">✓</span><div><h3>Verify</h3><p id="verify"></p></div></div>
+          <div class="evidence-heading"><label for="note">Evidence / observation</label><span id="screenshot" class="small"></span></div>
+          <p class="small muted">Record observed state, URL, or screenshot path. Capture screenshots yourself.</p>
+          <textarea id="note" rows="3" maxlength="12000" placeholder="What did you actually observe?"></textarea>
+          <div class="result-actions" role="group" aria-label="Record step result">
+            <button id="verified" class="button primary">✓ Mark verified</button>
+            <button id="failed" class="button danger">Report failure</button>
+            <button id="skipped" class="button">Skip step</button>
+            <button id="pending" class="text-button">Clear result</button>
+          </div>
+        </article>
+        <div class="navigation"><button id="previous" class="button">← Previous</button><span class="small muted">Results stay editable</span><button id="next" class="button">Next step →</button></div>
+        <p id="run-summary" class="run-summary" role="status"></p>
+        <div class="bottom-grid">
+          <details class="info-card" open><summary>Before you begin</summary><h3>Preconditions</h3><p id="preconditions" class="preserve"></p><h3>Safety boundary</h3><p id="safety" class="preserve"></p></details>
+          <details class="info-card"><summary>Coverage & known gaps</summary><p class="small muted">Case statuses come from source story. Step results do not automatically prove case coverage.</p><div class="table-wrap"><table><thead><tr><th>Case</th><th>Expected evidence</th><th>Source status</th></tr></thead><tbody id="cases"></tbody></table></div><h3>Automation</h3><p id="automation" class="preserve"></p><h3>Expected evidence</h3><p id="expected" class="preserve"></p><h3>Known gaps</h3><p id="gaps" class="preserve"></p></details>
+        </div>
+        <footer class="export-bar"><div><strong>Leave an honest review trail.</strong><p class="small muted">Local, human-reported results. No automatic screenshots or assertions.</p></div><div class="export-buttons"><button id="download-source" class="button">Save story .md</button><button id="export" class="button primary">Export review .json ↗</button></div></footer>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
