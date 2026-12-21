@@ -1,0 +1,4 @@
+interface:
+  display_name: "Proof the Max"
+  short_description: "Ask once whether to aim higher or keep the current goal"
+  default_prompt: "Use $proof-the-max to check whether my goal captures the biggest outcome I can imagine."
